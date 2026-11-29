@@ -1,7 +1,6 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Portfolio.API.Domain.Interfaces;
-using Portfolio.API.Domain.Entities;
 using Portfolio.API.Infrastructure.Context;
 
 namespace Portfolio.API.Infrastructure.Repositories;
