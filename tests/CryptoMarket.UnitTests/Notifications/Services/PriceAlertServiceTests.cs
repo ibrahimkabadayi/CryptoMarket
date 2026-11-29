@@ -11,7 +11,6 @@ using Notifications.API.Domain.Enums;
 using Notifications.API.Domain.Interfaces;
 using Notifications.API.Hubs;
 using NSubstitute;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Notifications.Services;
 

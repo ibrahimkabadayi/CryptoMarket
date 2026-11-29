@@ -1,5 +1,4 @@
 using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
 using CryptoMarket.UnitTests.Common.Helpers;
 using FluentAssertions;
 using Identity.API.Application.Services;
@@ -7,7 +6,6 @@ using Identity.API.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using NSubstitute;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Identity.Services;
 

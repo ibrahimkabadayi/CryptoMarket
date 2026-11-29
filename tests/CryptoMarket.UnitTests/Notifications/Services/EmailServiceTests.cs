@@ -2,7 +2,6 @@ using FluentAssertions;
 using Microsoft.Extensions.Options;
 using Notifications.API.Application.Services;
 using Notifications.API.Application.Settings;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Notifications.Services;
 

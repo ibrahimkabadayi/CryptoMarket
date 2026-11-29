@@ -6,7 +6,6 @@ using Market.API.Application.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NSubstitute;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Market.Services;
 
@@ -90,7 +89,7 @@ public class GeminiServiceTests
         var sut = new GeminiService(settings, _logger, httpClient);
 
         // Act
-        var result = await sut.GenerateMarketNewsAsync(["BTC", "ETH"]);
+        var result = await sut.GenerateMarketNewsAsync(["BTC", "ETH"], TestContext.Current.CancellationToken);
 
         // Assert
         result.Should().Be(expectedNews);

@@ -1,5 +1,4 @@
 ﻿using MassTransit;
-using MassTransit.Transports;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,7 +8,6 @@ using Portfolio.API.Application.Interfaces;
 using Portfolio.API.Application.Mappings;
 using Portfolio.API.Application.Services;
 using Portfolio.API.Domain.Interfaces;
-using Portfolio.API.Infrastructure.Caching;
 using Portfolio.API.Infrastructure.Context;
 using Portfolio.API.Infrastructure.Repositories;
 using Portfolio.API.Hubs;
@@ -36,11 +34,9 @@ public class PostgresFixture : IAsyncLifetime
         var services = new ServiceCollection();
         services.AddLogging();
 
-        // Gerçek veritabanı
         services.AddDbContext<ApplicationDbContext>(o =>
             o.UseNpgsql(_container.GetConnectionString()));     
 
-        // Test edilen gerçek kod
         services.AddScoped<IWalletRepository, WalletRepository>();
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddAutoMapper(cfg => cfg.AddProfile<WalletMapping>());
@@ -50,9 +46,7 @@ public class PostgresFixture : IAsyncLifetime
         services.AddScoped<ITransactionRepository, TransactionRepository>();
         services.AddScoped<ITransactionService, TransactionService>();
         services.AddScoped<IWalletService, WalletService>();
-        // + WalletService'in ihtiyaç duyduğu repository kayıtları (Program.cs'teki gibi)
 
-        // Sahte bağımlılıklar
         services.RemoveAll<IPublishEndpoint>();
         services.RemoveAll<ICacheService>();
 
@@ -70,10 +64,9 @@ public class PostgresFixture : IAsyncLifetime
         Provider = services.BuildServiceProvider(new ServiceProviderOptions
         {
             ValidateScopes = true,
-            ValidateOnBuild = true   // eksik kayıtları test başında yakalar
+            ValidateOnBuild = true 
         });
 
-        // Gerçek migration'larla şemayı kur (CHECK constraint ve indeksler dahil)
         await using var scope = Provider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         await db.Database.MigrateAsync();

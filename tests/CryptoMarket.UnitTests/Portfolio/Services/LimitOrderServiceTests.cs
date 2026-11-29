@@ -9,7 +9,6 @@ using Portfolio.API.Domain.Entities;
 using Portfolio.API.Domain.Enums;
 using Portfolio.API.Domain.Interfaces;
 using Shared.Messages;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Portfolio.Services;
 

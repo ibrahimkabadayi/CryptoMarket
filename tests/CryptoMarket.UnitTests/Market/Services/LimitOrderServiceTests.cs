@@ -4,7 +4,6 @@ using MassTransit;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 using Shared.Messages;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Market.Services;
 

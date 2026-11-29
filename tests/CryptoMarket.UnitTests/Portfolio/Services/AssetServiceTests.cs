@@ -3,7 +3,6 @@ using NSubstitute;
 using Portfolio.API.Application.Services;
 using Portfolio.API.Domain.Entities;
 using Portfolio.API.Domain.Interfaces;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Portfolio.Services;
 

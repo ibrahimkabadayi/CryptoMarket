@@ -4,7 +4,6 @@ using Market.API.Application.Services;
 using Market.API.Domain.Entities;
 using Market.API.Domain.Interfaces;
 using NSubstitute;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Market.Services;
 

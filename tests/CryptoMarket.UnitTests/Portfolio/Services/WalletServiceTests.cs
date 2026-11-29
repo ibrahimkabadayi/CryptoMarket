@@ -13,7 +13,6 @@ using Portfolio.API.Domain.Enums;
 using Portfolio.API.Domain.Interfaces;
 using Portfolio.API.Hubs;
 using Shared.Messages;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Portfolio.Services;
 

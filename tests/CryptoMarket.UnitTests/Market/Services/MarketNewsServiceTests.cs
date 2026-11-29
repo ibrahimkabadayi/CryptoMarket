@@ -7,7 +7,6 @@ using Market.API.Domain.Interfaces;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Market.Services;
 

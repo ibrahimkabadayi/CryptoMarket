@@ -8,7 +8,6 @@ using Market.API.Domain.Interfaces;
 using MassTransit;
 using NSubstitute;
 using Shared.Messages;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Market.Services;
 

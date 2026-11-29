@@ -10,7 +10,6 @@ using Notifications.API.Domain.Enums;
 using Notifications.API.Domain.Interfaces;
 using Notifications.API.Hubs;
 using NSubstitute;
-using Xunit;
 
 namespace CryptoMarket.UnitTests.Notifications.Services;
 
@@ -27,9 +26,9 @@ public class NotificationServiceTests
         _notificationRepository = Substitute.For<INotificationRepository>();
         _mapper = Substitute.For<IMapper>();
 
-        var mockHub = MockHubContext.Create<NotificationHub>();
-        _hubContext = mockHub.HubContext;
-        _clientProxy = mockHub.ClientProxy;
+        var (HubContext, ClientProxy) = MockHubContext.Create<NotificationHub>();
+        _hubContext = HubContext;
+        _clientProxy = ClientProxy;
 
         _sut = new NotificationService(_notificationRepository, _mapper, _hubContext);
     }
