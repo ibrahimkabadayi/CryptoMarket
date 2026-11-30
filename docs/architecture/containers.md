@@ -21,7 +21,7 @@ flowchart TB
         Gateway["API.Gateway<br/>[ASP.NET Core / YARP]<br/>Port 5000:8080<br/>Single entry point & route dispatcher"]
     end
 
-    subgraph Microservices ["Microservices Layer (.NET 9)"]
+    subgraph Microservices ["Microservices Layer (.NET 11)"]
         IdentityAPI["Identity.API<br/>Port 8001:8080<br/>Auth, registration, JWT tokens"]
         MarketAPI["Market.API<br/>Port 8002:8080<br/>Price simulation, market news, charts"]
         PortfolioAPI["Portfolio.API<br/>Port 7000:8080<br/>Wallets, asset trading, limit orders"]
@@ -116,10 +116,10 @@ Every container, port, and interaction corresponds directly to the repository co
 | Container | Technology | Host:Container Port | Responsibilities | Data Store / Broker Dependencies |
 |---|---|---|---|---|
 | **API.Gateway** | ASP.NET Core / YARP | `5000:8080` | Client entry point, CORS termination, URL routing, SignalR WebSocket forwarding | None |
-| **Identity.API** | ASP.NET Core (.NET 9) | `8001:8080` | User registration, authentication, JWT issuance, password hashing | `IdentityDb` (PostgreSQL), RabbitMQ, `IMemoryCache` |
-| **Market.API** | ASP.NET Core (.NET 9) | `8002:8080` | Live coin price simulation background service, supply calculation, candlestick aggregation, AI news generation, MarketHub SignalR broadcasting | `MarketDb` (PostgreSQL), Redis, RabbitMQ, Google Gemini API |
-| **Portfolio.API** | ASP.NET Core (.NET 9) | `7000:8080` | Wallets, balances, deposits/withdrawals, asset buy/sell/transfers, limit order execution against simulated prices, PortfolioHub SignalR broadcasting | `PortfolioDb` (PostgreSQL), Redis, RabbitMQ |
-| **Notifications.API** | ASP.NET Core (.NET 9) | `6000:8080` | User in-app notifications, user-defined price alerts, NotificationHub SignalR broadcasting, welcome emails via SMTP | `NotificationsDb` (PostgreSQL), Redis, RabbitMQ, SMTP Server |
+| **Identity.API** | ASP.NET Core (.NET 11) | `8001:8080` | User registration, authentication, JWT issuance, password hashing | `IdentityDb` (PostgreSQL), RabbitMQ, `IMemoryCache` |
+| **Market.API** | ASP.NET Core (.NET 11) | `8002:8080` | Live coin price simulation background service, supply calculation, candlestick aggregation, AI news generation, MarketHub SignalR broadcasting | `MarketDb` (PostgreSQL), Redis, RabbitMQ, Google Gemini API |
+| **Portfolio.API** | ASP.NET Core (.NET 11) | `7000:8080` | Wallets, balances, deposits/withdrawals, asset buy/sell/transfers, limit order execution against simulated prices, PortfolioHub SignalR broadcasting | `PortfolioDb` (PostgreSQL), Redis, RabbitMQ |
+| **Notifications.API** | ASP.NET Core (.NET 11) | `6000:8080` | User in-app notifications, user-defined price alerts, NotificationHub SignalR broadcasting, welcome emails via SMTP | `NotificationsDb` (PostgreSQL), Redis, RabbitMQ, SMTP Server |
 | **postgres.db** | PostgreSQL 16+ | `5432:5432` | Relational data persistence; hosts 4 distinct service databases (`IdentityDb`, `MarketDb`, `PortfolioDb`, `NotificationsDb`) | Volume `postgres_data` |
 | **redis** | Redis 6.2 Alpine | `6379:6379` | Fast distributed in-memory cache and request idempotency tracking | Volume `redis_data` |
 | **rabbitmq** | RabbitMQ 3 Management | `5672:5672`, `15672:15672` | AMQP message broker for MassTransit event publishing and consumption; management console on 15672 | Volume `rabbitmq_data` |

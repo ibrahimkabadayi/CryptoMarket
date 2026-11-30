@@ -2,7 +2,7 @@
 
 # CryptoMarket
 
-A modern, real-time cryptocurrency market platform built with .NET 9 microservices, asynchronous event-driven messaging, and high-frequency trading simulation.
+A modern, real-time cryptocurrency market platform built with .NET 11 microservices, asynchronous event-driven messaging, and high-frequency trading simulation.
 
 [![.NET](https://img.shields.io/badge/.NET-9.0-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
@@ -43,7 +43,7 @@ flowchart TD
 
     Gateway["API Gateway (YARP :5000)"]
 
-    subgraph Services ["Microservices (.NET 9)"]
+    subgraph Services ["Microservices (.NET 11)"]
         direction LR
         Identity["Identity.API<br/>:8001"]
         Market["Market.API<br/>:8002"]
@@ -82,7 +82,7 @@ flowchart TD
 
 ## Technology Stack
 
-- **Platform:** .NET 9.0 (C# 13)
+- **Platform:** .NET 11.0 (C# 15)
 - **API Gateway:** YARP (Yet Another Reverse Proxy)
 - **Message Broker:** RabbitMQ 3 with MassTransit
 - **Databases:** PostgreSQL 16+ via EF Core (Npgsql)

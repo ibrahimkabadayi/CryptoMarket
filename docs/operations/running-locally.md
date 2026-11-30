@@ -6,7 +6,7 @@
 
 ## 1. Prerequisites
 
-- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop) (with Linux containers enabled)
 - [Visual Studio 2026](https://visualstudio.microsoft.com/) (18.x), JetBrains Rider, or VS Code with C# Dev Kit
 - Optional: [PostgreSQL Client / DataGrip](https://www.jetbrains.com/datagrip/) for inspecting databases

@@ -14,7 +14,7 @@ public class CacheService(IConnectionMultiplexer connectionMultiplexer) : ICache
 
         if (value.HasValue)
         {
-            return JsonSerializer.Deserialize<T>(value!);
+            return JsonSerializer.Deserialize<T>(value.ToString());
         }
 
         return default;

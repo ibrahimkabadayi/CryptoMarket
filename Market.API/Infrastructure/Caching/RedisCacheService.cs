@@ -14,7 +14,7 @@ public class RedisCacheService(IConnectionMultiplexer connectionMultiplexer) : I
 
         if (value.HasValue)
         {
-            return JsonSerializer.Deserialize<T>(value!);
+            return JsonSerializer.Deserialize<T>(value.ToString());
         }
 
         return default;
