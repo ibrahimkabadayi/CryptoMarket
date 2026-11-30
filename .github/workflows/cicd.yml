@@ -15,10 +15,10 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v3
 
-    - name: Setup .NET 9
+    - name: Setup .NET 11
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: '9.0.x' # Projen .NET 9 olduğu için bu sürümü seçiyoruz
+        dotnet-version: 11.0.x
 
     - name: Restore Dependencies
       run: dotnet restore Identity.API.sln # Çözüm dosyasındaki tüm paketleri indirir

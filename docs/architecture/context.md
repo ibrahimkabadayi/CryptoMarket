@@ -17,7 +17,7 @@ flowchart TB
     end
 
     subgraph System ["CryptoMarket Platform"]
-        Platform["CryptoMarket System<br/>[.NET 9 Microservices]<br/>Handles authentication, market simulation, wallet management, trading, and alerts"]
+        Platform["CryptoMarket System<br/>[.NET 11 Microservices]<br/>Handles authentication, market simulation, wallet management, trading, and alerts"]
     end
 
     subgraph External ["External Services"]
