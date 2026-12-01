@@ -202,6 +202,28 @@ The solution includes a test suite in `tests/CryptoMarket.UnitTests` covering bu
 dotnet test tests/CryptoMarket.UnitTests/CryptoMarket.UnitTests.csproj
 ```
 
+### NBomber Load Tests
+
+Run from the backend repository root with the .NET 9 SDK.
+
+```bash
+dotnet run --project tests/CryptoMarket.LoadTests -c Release -- market_smoke
+dotnet run --project tests/CryptoMarket.LoadTests -c Release -- market_read
+dotnet run --project tests/CryptoMarket.LoadTests -c Release -- queue_publish
+```
+
+| Scenario | Workload | Default target |
+|---|---|---|
+| `market_smoke` | Lists coins with 10 virtual users for 15 seconds | `http://localhost:5226` |
+| `market_read` | Lists coins and checks the symbol returned by the detail endpoint. Ramps to 50, then 150, then 0 virtual users over 90 seconds | `http://localhost:5226` |
+| `queue_publish` | Logs in once, then submits wallet deposits and market purchases. Ramps to 20, then 80, then 0 virtual users over 80 seconds | `http://localhost:5000` |
+
+The runner selects `market_smoke` when no scenario is supplied. Set `LOAD_TEST_BASE_URL` to override the target. Use `http://localhost:8002` for the Docker Compose Market API or `http://localhost:5000` to measure through the Gateway.
+
+`queue_publish` changes wallet balances and submits purchases. Set `LOAD_TEST_EMAIL` and `LOAD_TEST_PASSWORD` for a test account in the environment under test. The runner does not put credentials or tokens in reports.
+
+HTML and CSV reports are written under `artifacts/load-tests`. `market_read` and `queue_publish` require fewer than 1% failed requests and a successful-request p95 below 200 ms and 1,500 ms, respectively. `market_smoke` requires every request to succeed. Set `NBOMBER_LICENSE_KEY` for [licensed organizational use](https://nbomber.com/docs/getting-started/license/).
+
 ---
 
 ## 9. Troubleshooting & Common Issues
